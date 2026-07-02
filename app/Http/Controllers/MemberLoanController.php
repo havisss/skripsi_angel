@@ -45,9 +45,9 @@ class MemberLoanController extends Controller
             'principal_amount' => 'required|numeric|min:1000000|max:25000000',
             'bank_name' => 'required|string|max:100',
             'bank_account_number' => 'required|string|max:50',
-            'document_ktp' => 'required|image|max:2048',
-            'document_stnk' => 'nullable|image|max:2048',
-            'document_bpkb' => 'nullable|image|max:2048',
+            'document_ktp' => 'required|image|max:10240',
+            'document_stnk' => 'nullable|image|max:10240',
+            'document_bpkb' => 'nullable|image|max:10240',
             'terms_accepted' => 'accepted'
         ]);
 

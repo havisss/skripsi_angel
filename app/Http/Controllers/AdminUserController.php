@@ -24,4 +24,20 @@ class AdminUserController extends Controller
         $statusStr = $user->is_active ? 'diaktifkan' : 'dinonaktifkan';
         return back()->with('success', "Akun nasabah berhasil {$statusStr}.");
     }
+
+    public function show($id)
+    {
+        $user = User::where('role', 'member')->findOrFail($id);
+        
+        $savingsTransactions = $user->savingsTransactions()
+            ->orderBy('created_at', 'desc')
+            ->get();
+            
+        $loans = $user->loans()
+            ->with('rule')
+            ->orderBy('created_at', 'desc')
+            ->get();
+            
+        return view('admin.users.show', compact('user', 'savingsTransactions', 'loans'));
+    }
 }

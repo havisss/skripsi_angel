@@ -63,6 +63,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     
     // Admin Users
     Route::get('/users', [\App\Http\Controllers\AdminUserController::class, 'index'])->name('users.index');
+    Route::get('/users/{id}', [\App\Http\Controllers\AdminUserController::class, 'show'])->name('users.show');
     Route::post('/users/{id}/toggle', [\App\Http\Controllers\AdminUserController::class, 'toggleStatus'])->name('users.toggle');
     
     // Admin Pegawai

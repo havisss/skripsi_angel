@@ -28,7 +28,7 @@ class MemberSavingsController extends Controller
         $request->validate([
             'type' => 'required|in:wajib,sukarela',
             'amount' => 'required|numeric|min:10000',
-            'proof_of_payment' => 'required|image|max:2048',
+            'proof_of_payment' => 'required|image|max:10240',
         ]);
 
         $proofPath = $request->file('proof_of_payment')->store('documents/savings', 'public');

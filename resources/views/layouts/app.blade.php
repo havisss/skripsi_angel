@@ -11,8 +11,28 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-        <!-- Tailwind CDN Fallback (Since NPM is missing) -->
+        <!-- Tailwind CDN Fallback -->
         <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            kop: {
+                                green: '#047857',
+                                greenDark: '#065f46',
+                                light: '#ecfdf5',
+                                blue: '#1e3a8a',
+                                blueDark: '#172554',
+                                accent: '#f59e0b',
+                                accentDark: '#d97706',
+                                warm: '#faf9f6',
+                            }
+                        }
+                    }
+                }
+            }
+        </script>
         <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
         <!-- Scripts -->
@@ -55,9 +75,9 @@
                             Pegawai
                         </a>
 
-                        <a href="{{ route('admin.savings.index') }}" class="flex items-center px-4 py-3 {{ request()->routeIs('admin.savings.index') ? 'bg-kop-green text-white font-bold rounded-xl shadow-lg shadow-kop-green/20' : 'text-blue-100/70 hover:text-white hover:bg-white/10 rounded-xl transition' }}">
+                        <a href="{{ route('admin.savings.index') }}" class="flex items-center px-4 py-3 {{ (request()->routeIs('admin.savings.index') || request()->routeIs('admin.installments.index')) ? 'bg-kop-green text-white font-bold rounded-xl shadow-lg shadow-kop-green/20' : 'text-blue-100/70 hover:text-white hover:bg-white/10 rounded-xl transition' }}">
                             <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            Verifikasi Simpanan
+                            Verifikasi Payment
                         </a>
                         <a href="{{ route('admin.loans.index') }}" class="flex items-center px-4 py-3 {{ request()->routeIs('admin.loans.index') ? 'bg-kop-green text-white font-bold rounded-xl shadow-lg shadow-kop-green/20' : 'text-blue-100/70 hover:text-white hover:bg-white/10 rounded-xl transition' }}">
                             <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
@@ -108,19 +128,6 @@
                         </a>
                         @endif
 
-                        @if(Auth::user()->role === 'admin')
-                        <p class="px-4 text-xs font-bold text-blue-300/70 uppercase tracking-wider mt-6 mb-4">Manajemen Koperasi</p>
-                        
-                        <a href="{{ route('admin.savings.index') }}" class="flex items-center px-4 py-3 {{ request()->routeIs('admin.savings.index') ? 'bg-kop-green text-white font-bold rounded-xl shadow-lg shadow-kop-green/20' : 'text-blue-100/70 hover:text-white hover:bg-white/10 rounded-xl transition' }}">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            Verifikasi Simpanan
-                        </a>
-
-                        <a href="{{ route('admin.loans.index') }}" class="flex items-center px-4 py-3 {{ request()->routeIs('admin.loans.index') ? 'bg-kop-green text-white font-bold rounded-xl shadow-lg shadow-kop-green/20' : 'text-blue-100/70 hover:text-white hover:bg-white/10 rounded-xl transition' }}">
-                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-                            Kelola Pinjaman
-                        </a>
-                        @endif
                     </nav>
                 </div>
             </aside>

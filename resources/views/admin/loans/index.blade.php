@@ -58,15 +58,33 @@
                                 <div class="text-sm font-bold text-green-600 mt-1">Cair: Rp{{ number_format($loan->net_disbursement, 0, ',', '.') }}</div>
                             </td>
                             <td class="px-6 py-4 align-top">
-                                <div class="flex flex-col space-y-1 items-center">
+                                <div class="flex flex-col gap-1.5 items-stretch max-w-[90px] mx-auto">
                                     @if($loan->document_ktp)
-                                        <a href="{{ asset('storage/' . $loan->document_ktp) }}" target="_blank" class="text-xs text-blue-600 hover:underline">KTP</a>
+                                        <a href="{{ asset('storage/' . $loan->document_ktp) }}" target="_blank" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 hover:text-blue-800 text-[11px] font-bold rounded-lg border border-blue-200 transition duration-150 shadow-sm">
+                                            <svg class="w-3 h-3 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.43 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                            </svg>
+                                            KTP
+                                        </a>
                                     @endif
                                     @if($loan->document_stnk)
-                                        <a href="{{ asset('storage/' . $loan->document_stnk) }}" target="_blank" class="text-xs text-blue-600 hover:underline">STNK</a>
+                                        <a href="{{ asset('storage/' . $loan->document_stnk) }}" target="_blank" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 hover:text-blue-800 text-[11px] font-bold rounded-lg border border-blue-200 transition duration-150 shadow-sm">
+                                            <svg class="w-3 h-3 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.43 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                            </svg>
+                                            STNK
+                                        </a>
                                     @endif
                                     @if($loan->document_bpkb)
-                                        <a href="{{ asset('storage/' . $loan->document_bpkb) }}" target="_blank" class="text-xs text-blue-600 hover:underline">BPKB</a>
+                                        <a href="{{ asset('storage/' . $loan->document_bpkb) }}" target="_blank" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 hover:text-blue-800 text-[11px] font-bold rounded-lg border border-blue-200 transition duration-150 shadow-sm">
+                                            <svg class="w-3 h-3 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.43 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                            </svg>
+                                            BPKB
+                                        </a>
                                     @endif
                                 </div>
                             </td>

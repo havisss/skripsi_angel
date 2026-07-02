@@ -13,6 +13,9 @@ class Loan extends Model
         'net_disbursement',
         'total_deduction',
         'status',
+        'document_ktp',
+        'document_stnk',
+        'document_bpkb',
     ];
 
     public function user()

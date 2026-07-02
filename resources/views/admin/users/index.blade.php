@@ -61,14 +61,19 @@
                                             @endif
                                         </td>
                                         <td class="px-6 py-4 align-top">
-                                            <form action="{{ route('admin.users.toggle', $user->id) }}" method="POST">
-                                                @csrf
-                                                @if($user->is_active)
-                                                    <button type="submit" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold px-3 py-1.5 rounded-lg border border-red-200 transition" onclick="return confirm('Apakah Anda yakin ingin menonaktifkan akun ini? Nasabah tidak akan bisa login.')">Nonaktifkan</button>
-                                                @else
-                                                    <button type="submit" class="bg-green-50 hover:bg-green-100 text-green-600 text-xs font-bold px-3 py-1.5 rounded-lg border border-green-200 transition" onclick="return confirm('Aktifkan kembali akun ini?')">Aktifkan</button>
-                                                @endif
-                                            </form>
+                                            <div class="flex items-center gap-2">
+                                                <a href="{{ route('admin.users.show', $user->id) }}" class="bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-bold px-3 py-1.5 rounded-lg border border-blue-200 transition">
+                                                    Lihat Detail
+                                                </a>
+                                                <form action="{{ route('admin.users.toggle', $user->id) }}" method="POST" class="inline">
+                                                    @csrf
+                                                    @if($user->is_active)
+                                                        <button type="submit" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold px-3 py-1.5 rounded-lg border border-red-200 transition" onclick="return confirm('Apakah Anda yakin ingin menonaktifkan akun ini? Nasabah tidak akan bisa login.')">Nonaktifkan</button>
+                                                    @else
+                                                        <button type="submit" class="bg-green-50 hover:bg-green-100 text-green-600 text-xs font-bold px-3 py-1.5 rounded-lg border border-green-200 transition" onclick="return confirm('Aktifkan kembali akun ini?')">Aktifkan</button>
+                                                    @endif
+                                                </form>
+                                            </div>
                                         </td>
                                     </tr>
                                 @endforeach

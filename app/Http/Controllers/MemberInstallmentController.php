@@ -24,7 +24,7 @@ class MemberInstallmentController extends Controller
     public function pay(Request $request, $id)
     {
         $request->validate([
-            'proof_of_payment' => 'required|image|max:2048',
+            'proof_of_payment' => 'required|image|max:10240',
         ]);
 
         $installment = Installment::whereHas('loan', function($query) {
