@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@koperasi.com',
             'password' => bcrypt('password'),
             'role' => 'admin',
+            'is_active' => true,
         ]);
 
         // 2. Buat Akun Nasabah (Member)
@@ -32,6 +33,7 @@ class DatabaseSeeder extends Seeder
             'balance_pokok' => 500000,
             'balance_wajib' => 0,
             'balance_sukarela' => 100000,
+            'is_active' => true,
         ]);
 
         // 3. Buat Aturan Pinjaman Tier 1 (Plafon < 10 Juta)

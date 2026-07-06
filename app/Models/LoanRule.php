@@ -14,6 +14,7 @@ class LoanRule extends Model
         'admin_fee_percent',
         'insurance_fee_percent',
         'mandatory_savings_flat',
+        'is_active',
     ];
 
     public function loans()

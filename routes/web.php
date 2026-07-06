@@ -74,6 +74,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/rules', [\App\Http\Controllers\AdminLoanRuleController::class, 'index'])->name('rules.index');
     Route::post('/rules', [\App\Http\Controllers\AdminLoanRuleController::class, 'store'])->name('rules.store');
     Route::post('/rules/{id}/toggle', [\App\Http\Controllers\AdminLoanRuleController::class, 'toggleStatus'])->name('rules.toggle');
+
+    // Admin SHU Routes
+    Route::get('/shu', [\App\Http\Controllers\AdminShuController::class, 'index'])->name('shu.index');
+    Route::post('/shu/settings', [\App\Http\Controllers\AdminShuController::class, 'updateSettings'])->name('shu.settings');
+    Route::post('/shu/distribute', [\App\Http\Controllers\AdminShuController::class, 'distribute'])->name('shu.distribute');
 });
 
 require __DIR__.'/auth.php';

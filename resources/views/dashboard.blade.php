@@ -187,7 +187,7 @@
                                 <div class="grid grid-cols-2 gap-4 mb-6">
                                     <div class="bg-gray-50 p-3 rounded-lg">
                                         <p class="text-xs text-gray-500 mb-1">Tenor</p>
-                                        <p class="font-semibold text-gray-900 text-sm">{{ $activeLoan->tenor_months }} Bulan</p>
+                                        <p class="font-semibold text-gray-900 text-sm">{{ $activeLoan->rule->tenor_months }} Bulan</p>
                                     </div>
                                     <div class="bg-gray-50 p-3 rounded-lg">
                                         <p class="text-xs text-gray-500 mb-1">Tgl Pengajuan</p>

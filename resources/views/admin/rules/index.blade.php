@@ -30,6 +30,14 @@
                     <form action="{{ route('admin.rules.store') }}" method="POST" class="p-6 space-y-4">
                         @csrf
                         <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Plafon Minimal (Rp)</label>
+                            <input type="number" name="min_plafon" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5" placeholder="Contoh: 1000000">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Plafon Maksimal (Rp)</label>
+                            <input type="number" name="max_plafon" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5" placeholder="Contoh: 10000000">
+                        </div>
+                        <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Tenor (Bulan)</label>
                             <input type="number" name="tenor_months" required min="1" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5">
                         </div>
@@ -39,15 +47,15 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Potongan Admin (%)</label>
-                            <input type="number" step="0.01" name="admin_fee_percentage" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5">
+                            <input type="number" step="0.01" name="admin_fee_percent" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Potongan Asuransi (%)</label>
-                            <input type="number" step="0.01" name="insurance_fee_percentage" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5">
+                            <input type="number" step="0.01" name="insurance_fee_percent" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Potongan Simpanan Wajib (Rp)</label>
-                            <input type="number" name="mandatory_savings_flat" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5" placeholder="Contoh: 50000">
+                            <input type="number" name="mandatory_savings_flat" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5" placeholder="Contoh: 300000">
                         </div>
                         <div class="flex items-center pt-2">
                             <input type="checkbox" name="is_active" id="is_active" value="1" checked class="w-4 h-4 text-orange-600 bg-gray-100 border-gray-300 rounded focus:ring-orange-500">
@@ -80,10 +88,13 @@
                                                 <span class="bg-gray-200 text-gray-600 text-xs font-bold px-2.5 py-0.5 rounded-full">Nonaktif</span>
                                             @endif
                                         </div>
+                                        <div class="mb-2 text-xs font-bold text-gray-500 uppercase tracking-wide">
+                                            Plafon: Rp{{ number_format($rule->min_plafon, 0, ',', '.') }} - Rp{{ number_format($rule->max_plafon, 0, ',', '.') }}
+                                        </div>
                                         <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                                             <p class="text-gray-600"><span class="font-semibold text-gray-800">Bunga:</span> {{ $rule->interest_rate_monthly }}%/bln</p>
-                                            <p class="text-gray-600"><span class="font-semibold text-gray-800">Admin:</span> {{ $rule->admin_fee_percentage }}%</p>
-                                            <p class="text-gray-600"><span class="font-semibold text-gray-800">Asuransi:</span> {{ $rule->insurance_fee_percentage }}%</p>
+                                            <p class="text-gray-600"><span class="font-semibold text-gray-800">Admin:</span> {{ $rule->admin_fee_percent }}%</p>
+                                            <p class="text-gray-600"><span class="font-semibold text-gray-800">Asuransi:</span> {{ $rule->insurance_fee_percent }}%</p>
                                             <p class="text-gray-600"><span class="font-semibold text-gray-800">S. Wajib:</span> Rp{{ number_format($rule->mandatory_savings_flat, 0, ',', '.') }}</p>
                                         </div>
                                     </div>

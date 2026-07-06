@@ -13,6 +13,7 @@ class SavingsTransaction extends Model
         'type_trx',
         'status',
         'proof_of_payment',
+        'note',
     ];
 
     public function user()

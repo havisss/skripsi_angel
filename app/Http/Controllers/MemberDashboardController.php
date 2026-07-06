@@ -16,7 +16,7 @@ class MemberDashboardController extends Controller
         // Ambil data pinjaman aktif
         $activeLoan = Loan::where('user_id', $user->id)
             ->whereIn('status', ['pending', 'approved', 'active'])
-            ->with('installments')
+            ->with(['installments', 'rule'])
             ->first();
 
         // Ambil tagihan terdekat jika ada pinjaman aktif

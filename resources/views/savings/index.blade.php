@@ -139,10 +139,16 @@
                                         <div class="text-xs">{{ $trx->created_at->format('H:i') }} WIB</div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="font-bold text-gray-800 capitalize">Simpanan {{ $trx->type }}</div>
+                                        <div class="font-bold text-gray-800 capitalize">
+                                            {{ $trx->note ? $trx->note : 'Simpanan ' . $trx->type }}
+                                        </div>
                                         <div class="text-xs mt-0.5">
                                             @if($trx->type_trx === 'credit')
-                                                <span class="text-green-600 font-medium bg-green-50 px-2 py-0.5 rounded">Setoran Masuk</span>
+                                                @if(str_contains(strtolower($trx->note), 'shu'))
+                                                    <span class="text-blue-600 font-medium bg-blue-50 px-2 py-0.5 rounded">SHU Ditransfer</span>
+                                                @else
+                                                    <span class="text-green-600 font-medium bg-green-50 px-2 py-0.5 rounded">Setoran Masuk</span>
+                                                @endif
                                             @else
                                                 <span class="text-red-600 font-medium bg-red-50 px-2 py-0.5 rounded">Penarikan</span>
                                             @endif

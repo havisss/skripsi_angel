@@ -19,6 +19,7 @@ class Installment extends Model
     protected $casts = [
         'due_date' => 'date',
         'paid_at' => 'datetime',
+        'shu_distributed_at' => 'datetime',
     ];
 
     public function loan()

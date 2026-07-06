@@ -18,9 +18,15 @@
                         Akun Aktif
                     </span>
                 @else
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">
-                        Akun Nonaktif
-                    </span>
+                    @if($user->payment_proof)
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-yellow-50 text-yellow-700 border border-yellow-200">
+                            Menunggu Verifikasi Pendaftaran
+                        </span>
+                    @else
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">
+                            Akun Nonaktif
+                        </span>
+                    @endif
                 @endif
             </div>
         </div>
@@ -79,6 +85,69 @@
                 </div>
             </div>
         </div>
+
+        @if($user->ktp_photo || $user->payment_proof)
+        <!-- Registration Documents Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+            <h3 class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+                <svg class="w-5 h-5 text-kop-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                </svg>
+                Berkas Pendaftaran Awal Anggota
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- KTP Photo -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs text-gray-400 font-bold uppercase block mb-2">Foto / Scan KTP</span>
+                        @if($user->ktp_photo)
+                            <a href="{{ asset('storage/' . $user->ktp_photo) }}" target="_blank" class="block group relative overflow-hidden rounded-lg border border-gray-200 max-h-48">
+                                <img src="{{ asset('storage/' . $user->ktp_photo) }}" class="w-full object-cover max-h-48 group-hover:scale-105 transition duration-300" alt="Foto KTP">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-xs font-bold transition duration-300">
+                                    Buka Gambar Asli
+                                </div>
+                            </a>
+                        @else
+                            <p class="text-sm text-gray-500 italic">Belum diunggah</p>
+                        @endif
+                    </div>
+                </div>
+
+                <!-- Payment Proof -->
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs text-gray-400 font-bold uppercase block mb-2">Bukti Pembayaran Pendaftaran (Rp 1.035.000)</span>
+                        @if($user->payment_proof)
+                            <a href="{{ asset('storage/' . $user->payment_proof) }}" target="_blank" class="block group relative overflow-hidden rounded-lg border border-gray-200 max-h-48">
+                                <img src="{{ asset('storage/' . $user->payment_proof) }}" class="w-full object-cover max-h-48 group-hover:scale-105 transition duration-300" alt="Bukti Transfer">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-xs font-bold transition duration-300">
+                                    Buka Gambar Asli
+                                </div>
+                            </a>
+                        @else
+                            <p class="text-sm text-gray-500 italic">Belum diunggah</p>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+            @if(!$user->is_active && $user->payment_proof)
+                <div class="mt-6 p-4 bg-yellow-50 rounded-xl border border-yellow-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-xs text-yellow-700 leading-relaxed">
+                        <strong class="block text-sm mb-1">Verifikasi Pembayaran Pendaftaran</strong>
+                        Pastikan Bukti Pembayaran bernilai Rp 1.035.000 dan KTP valid. Klik tombol verifikasi di samping untuk mengaktifkan akun dan memberikan saldo awal.
+                    </div>
+                    <form action="{{ route('admin.users.toggle', $user->id) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="whitespace-nowrap px-6 py-2.5 bg-kop-green hover:bg-kop-greenDark text-white text-sm font-bold rounded-xl transition shadow-lg shadow-kop-green/20" onclick="return confirm('Apakah Anda yakin ingin memverifikasi dan mengaktifkan akun ini? Tindakan ini akan secara otomatis mengisi saldo awal Simpanan Pokok & Wajib nasabah.')">
+                            Verifikasi & Aktifkan Anggota
+                        </button>
+                    </form>
+                </div>
+            @endif
+        </div>
+        @endif
 
         <!-- Savings Balances Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -156,7 +225,7 @@
                                 <div class="text-[10px] text-gray-400">{{ \Carbon\Carbon::parse($trx->created_at)->format('H:i') }} WIB</div>
                             </td>
                             <td class="px-6 py-4 align-middle">
-                                <span class="capitalize font-semibold text-gray-700">Simpanan {{ $trx->type }}</span>
+                                <span class="capitalize font-semibold text-gray-700">{{ $trx->note ? $trx->note : 'Simpanan ' . $trx->type }}</span>
                             </td>
                             <td class="px-6 py-4 text-center align-middle">
                                 @if($trx->type_trx === 'credit')

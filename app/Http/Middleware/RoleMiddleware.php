@@ -20,7 +20,10 @@ class RoleMiddleware
         }
 
         if (auth()->user()->role !== $role) {
-            abort(403, 'Unauthorized access.');
+            if (auth()->user()->role === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
+            return redirect()->route('dashboard');
         }
 
         return $next($request);

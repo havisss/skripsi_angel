@@ -16,19 +16,23 @@ class AdminLoanRuleController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'min_plafon' => 'required|numeric|min:0',
+            'max_plafon' => 'required|numeric|min:0|gte:min_plafon',
             'tenor_months' => 'required|integer|min:1',
             'interest_rate_monthly' => 'required|numeric|min:0',
-            'admin_fee_percentage' => 'required|numeric|min:0',
-            'insurance_fee_percentage' => 'required|numeric|min:0',
+            'admin_fee_percent' => 'required|numeric|min:0',
+            'insurance_fee_percent' => 'required|numeric|min:0',
             'mandatory_savings_flat' => 'required|numeric|min:0',
             'is_active' => 'boolean'
         ]);
 
         LoanRule::create([
+            'min_plafon' => $request->min_plafon,
+            'max_plafon' => $request->max_plafon,
             'tenor_months' => $request->tenor_months,
             'interest_rate_monthly' => $request->interest_rate_monthly,
-            'admin_fee_percentage' => $request->admin_fee_percentage,
-            'insurance_fee_percentage' => $request->insurance_fee_percentage,
+            'admin_fee_percent' => $request->admin_fee_percent,
+            'insurance_fee_percent' => $request->insurance_fee_percent,
             'mandatory_savings_flat' => $request->mandatory_savings_flat,
             'is_active' => $request->has('is_active'),
         ]);

@@ -51,13 +51,19 @@
                                         </td>
                                         <td class="px-6 py-4 align-top">
                                             @if($user->is_active)
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-50 text-green-700 border border-green-200">
                                                     Aktif
                                                 </span>
                                             @else
-                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
-                                                    Nonaktif
-                                                </span>
+                                                @if($user->payment_proof)
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-yellow-50 text-yellow-700 border border-yellow-200">
+                                                        Menunggu Verifikasi
+                                                    </span>
+                                                @else
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">
+                                                        Nonaktif
+                                                    </span>
+                                                @endif
                                             @endif
                                         </td>
                                         <td class="px-6 py-4 align-top">
@@ -70,7 +76,7 @@
                                                     @if($user->is_active)
                                                         <button type="submit" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold px-3 py-1.5 rounded-lg border border-red-200 transition" onclick="return confirm('Apakah Anda yakin ingin menonaktifkan akun ini? Nasabah tidak akan bisa login.')">Nonaktifkan</button>
                                                     @else
-                                                        <button type="submit" class="bg-green-50 hover:bg-green-100 text-green-600 text-xs font-bold px-3 py-1.5 rounded-lg border border-green-200 transition" onclick="return confirm('Aktifkan kembali akun ini?')">Aktifkan</button>
+                                                        <button type="submit" class="bg-green-50 hover:bg-green-100 text-green-600 text-xs font-bold px-3 py-1.5 rounded-lg border border-green-200 transition" onclick="return confirm('Apakah Anda yakin ingin memverifikasi dan mengaktifkan akun ini? Tindakan ini akan secara otomatis mengisi saldo awal Simpanan Pokok & Wajib nasabah.')">{{ $user->payment_proof ? 'Verifikasi & Aktifkan' : 'Aktifkan' }}</button>
                                                     @endif
                                                 </form>
                                             </div>

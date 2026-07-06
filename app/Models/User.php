@@ -29,6 +29,8 @@ class User extends Authenticatable
         'profile_photo',
         'bank_name',
         'bank_account_number',
+        'ktp_photo',
+        'payment_proof',
     ];
 
     public function loans()

@@ -47,7 +47,9 @@ class AdminReportController extends Controller
 
         $callback = function() use($loans, $columns) {
             $file = fopen('php://output', 'w');
-            fputcsv($file, $columns);
+            // Add UTF-8 BOM for Excel regional settings compatibility
+            fwrite($file, "\xEF\xBB\xBF");
+            fputcsv($file, $columns, ';');
 
             foreach ($loans as $loan) {
                 $row = [
@@ -59,9 +61,9 @@ class AdminReportController extends Controller
                     $loan->rule->tenor_months ?? 0,
                     $loan->net_disbursement,
                     $loan->total_deduction,
-                    $loan->status
+                    ucfirst($loan->status)
                 ];
-                fputcsv($file, $row);
+                fputcsv($file, $row, ';');
             }
 
             fclose($file);
@@ -90,7 +92,9 @@ class AdminReportController extends Controller
 
         $callback = function() use($transactions, $columns) {
             $file = fopen('php://output', 'w');
-            fputcsv($file, $columns);
+            // Add UTF-8 BOM for Excel regional settings compatibility
+            fwrite($file, "\xEF\xBB\xBF");
+            fputcsv($file, $columns, ';');
 
             foreach ($transactions as $trx) {
                 $row = [
@@ -99,11 +103,11 @@ class AdminReportController extends Controller
                     $trx->user->name ?? 'N/A',
                     $trx->user->email ?? 'N/A',
                     ucfirst($trx->type),
-                    ucfirst($trx->type_trx),
+                    $trx->type_trx === 'credit' ? 'Kredit (Masuk)' : 'Debit (Tarik)',
                     $trx->amount,
-                    $trx->status
+                    ucfirst($trx->status)
                 ];
-                fputcsv($file, $row);
+                fputcsv($file, $row, ';');
             }
 
             fclose($file);
