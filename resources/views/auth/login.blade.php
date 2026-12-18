@@ -2,8 +2,30 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+    <div x-data="{ role: '{{ old('role', 'member') }}' }">
+        <!-- Role Tabs -->
+        <div class="flex mb-6 bg-gray-100 rounded-lg p-1">
+            <button 
+                type="button"
+                @click="role = 'member'"
+                :class="{ 'bg-white shadow-sm text-indigo-700 font-semibold': role === 'member', 'text-gray-500 hover:text-gray-700': role !== 'member' }"
+                class="flex-1 py-2 px-4 rounded-md text-sm transition-all duration-200"
+            >
+                Masuk sebagai Nasabah
+            </button>
+            <button 
+                type="button"
+                @click="role = 'admin'"
+                :class="{ 'bg-white shadow-sm text-indigo-700 font-semibold': role === 'admin', 'text-gray-500 hover:text-gray-700': role !== 'admin' }"
+                class="flex-1 py-2 px-4 rounded-md text-sm transition-all duration-200"
+            >
+                Masuk sebagai Admin
+            </button>
+        </div>
+
+        <form method="POST" action="{{ route('login') }}">
+            @csrf
+            <input type="hidden" name="role" x-model="role">
 
         <!-- Email Address -->
         <div>
@@ -44,4 +66,5 @@
             </x-primary-button>
         </div>
     </form>
+    </div>
 </x-guest-layout>

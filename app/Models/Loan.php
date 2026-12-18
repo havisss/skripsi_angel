@@ -16,6 +16,7 @@ class Loan extends Model
         'document_ktp',
         'document_stnk',
         'document_bpkb',
+        'rejection_note',
     ];
 
     protected $casts = [

@@ -56,6 +56,28 @@
                             </div>
                         </div>
 
+                        <div class="border-t border-gray-100 pt-4">
+                            <p class="text-[11px] font-bold text-kop-green uppercase tracking-wider mb-3">
+                                Komposisi Porsi SHU Nasabah (Total 100%)
+                            </p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Jasa Simpanan</label>
+                                    <div class="relative">
+                                        <input type="number" name="jasa_simpanan_percent" value="{{ $jasaSimpananPercent }}" step="0.01" min="0" max="100" required class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:border-kop-green focus:outline-none" />
+                                        <span class="absolute right-3 top-2 text-gray-400 text-sm">%</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-gray-500 uppercase mb-1">Jasa Pinjaman</label>
+                                    <div class="relative">
+                                        <input type="number" name="jasa_pinjaman_percent" value="{{ $jasaPinjamanPercent }}" step="0.01" min="0" max="100" required class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:border-kop-green focus:outline-none" />
+                                        <span class="absolute right-3 top-2 text-gray-400 text-sm">%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="pt-2">
                             <button type="submit" class="w-full py-2.5 px-4 bg-gray-800 hover:bg-gray-900 text-white text-xs font-bold rounded-xl transition">
                                 Simpan Persentase
@@ -64,7 +86,7 @@
                     </form>
                 </div>
                 <div class="mt-4 text-[10px] text-gray-400 leading-relaxed bg-gray-50 p-2.5 rounded-lg">
-                    * Total jumlah dari ketiga persentase di atas **wajib bernilai tepat 100%**.
+                    * Total alokasi utama wajib <strong>100%</strong>, dan total Jasa Simpanan + Jasa Pinjaman wajib <strong>100%</strong> dari porsi SHU Nasabah.
                 </div>
             </div>
 
@@ -105,16 +127,26 @@
                             <span class="text-gray-500 font-medium">2. Biaya Pendidikan ({{ $biayaPendidikanPercent }}%)</span>
                             <span class="font-bold text-gray-800">Rp{{ number_format($biayaPendidikanAmount, 0, ',', '.') }}</span>
                         </div>
-                        <div class="flex justify-between items-center text-sm">
-                            <span class="text-gray-500 font-medium">3. SHU Anggota ({{ $nasabahPercent }}%)</span>
+                        <div class="flex justify-between items-center text-sm pt-1">
+                            <span class="text-gray-700 font-bold">3. SHU Anggota ({{ $nasabahPercent }}%)</span>
                             <span class="font-bold text-kop-green text-base">Rp{{ number_format($shuNasabahAmount, 0, ',', '.') }}</span>
+                        </div>
+                        <div class="ml-4 pl-3 border-l-2 border-kop-green/30 space-y-1.5 text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-500">• Jasa Simpanan / Modal ({{ $jasaSimpananPercent }}% dari SHU Anggota)</span>
+                                <span class="font-semibold text-gray-700">Rp{{ number_format($jasaSimpananPool, 0, ',', '.') }}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-500">• Jasa Pinjaman / Kredit ({{ $jasaPinjamanPercent }}% dari SHU Anggota)</span>
+                                <span class="font-semibold text-gray-700">Rp{{ number_format($jasaPinjamanPool, 0, ',', '.') }}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="mt-6 border-t border-gray-100 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div class="text-xs text-gray-400 leading-relaxed max-w-md">
-                        Klik tombol di samping untuk membagikan porsi SHU Anggota secara otomatis ke saldo <strong>Simpanan Sukarela</strong> masing-masing nasabah secara proporsional.
+                        Porsi SHU Anggota dibagi otomatis berdasarkan <strong>Jasa Simpanan</strong> (proporsional total tabungan) dan <strong>Jasa Pinjaman</strong> (proporsional kontribusi bunga &amp; admin kredit).
                     </div>
                     
                     <form action="{{ route('admin.shu.distribute') }}" method="POST">
@@ -122,8 +154,8 @@
                         <button type="submit" 
                                 class="w-full sm:w-auto px-6 py-3 bg-kop-green hover:bg-kop-greenDark text-white font-extrabold text-sm rounded-xl transition shadow-lg shadow-kop-green/20 {{ $totalRevenue <= 0 ? 'opacity-50 cursor-not-allowed' : '' }}"
                                 {{ $totalRevenue <= 0 ? 'disabled' : '' }}
-                                onclick="return confirm('Apakah Anda yakin ingin melakukan Tutup Buku & membagikan SHU sebesar Rp {{ number_format($shuNasabahAmount, 0, ',', '.') }} kepada seluruh anggota yang aktif secara proporsional?')">
-                            Tutup Buku & Bagikan SHU
+                                onclick="return confirm('Apakah Anda yakin ingin melakukan Tutup Buku & membagikan SHU sebesar Rp {{ number_format($shuNasabahAmount, 0, ',', '.') }} kepada seluruh anggota aktif berdasarkan Jasa Simpanan dan Jasa Pinjaman?')">
+                            Tutup Buku &amp; Bagikan SHU
                         </button>
                     </form>
                 </div>
@@ -131,10 +163,97 @@
 
         </div>
 
+        <!-- Tabel Simulasi Rincian SHU Per Nasabah -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="px-6 py-5 border-b border-gray-50 bg-gray-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h3 class="font-bold text-gray-800">Simulasi Pembagian SHU Per Nasabah (Periode Berjalan)</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">Hanya nasabah aktif yang dihitung. Nasabah dengan kredit menerima tambahan porsi Jasa Pinjaman.</p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-kop-light text-kop-green">
+                    {{ count($memberAllocations) }} Nasabah Aktif
+                </span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead>
+                        <tr class="text-gray-500 border-b border-gray-100 bg-gray-50/20">
+                            <th class="px-6 py-4 font-bold uppercase tracking-wider text-xs">Nasabah</th>
+                            <th class="px-4 py-4 font-bold uppercase tracking-wider text-xs text-center">Status Kredit</th>
+                            <th class="px-4 py-4 font-bold uppercase tracking-wider text-xs text-right">Total Tabungan</th>
+                            <th class="px-4 py-4 font-bold uppercase tracking-wider text-xs text-right">Kontribusi Kredit</th>
+                            <th class="px-4 py-4 font-bold uppercase tracking-wider text-xs text-right">Jasa Simpanan ({{ $jasaSimpananPercent }}%)</th>
+                            <th class="px-4 py-4 font-bold uppercase tracking-wider text-xs text-right">Jasa Pinjaman ({{ $jasaPinjamanPercent }}%)</th>
+                            <th class="px-6 py-4 font-bold uppercase tracking-wider text-xs text-right">Total SHU Diterima</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-50">
+                        @forelse($memberAllocations as $item)
+                        <tr class="hover:bg-gray-50/30 transition">
+                            <td class="px-6 py-4 align-middle">
+                                <div class="font-semibold text-gray-800">{{ $item['user']->name }}</div>
+                                <div class="text-xs text-gray-400">{{ $item['user']->email }}</div>
+                            </td>
+                            <td class="px-4 py-4 align-middle text-center">
+                                @if($item['has_credit'])
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                        Kredit Aktif / Lunas
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-gray-100 text-gray-500">
+                                        Tanpa Kredit
+                                    </span>
+                                @endif
+                            </td>
+                            <td class="px-4 py-4 align-middle text-right">
+                                <div class="font-medium text-gray-800">Rp{{ number_format($item['total_savings'], 0, ',', '.') }}</div>
+                                <div class="text-[10px] text-gray-400">{{ number_format($item['savings_share_percent'], 1) }}% dari total</div>
+                            </td>
+                            <td class="px-4 py-4 align-middle text-right">
+                                <div class="font-medium {{ $item['credit_contribution'] > 0 ? 'text-gray-800' : 'text-gray-400' }}">
+                                    Rp{{ number_format($item['credit_contribution'], 0, ',', '.') }}
+                                </div>
+                                @if($item['credit_contribution'] > 0)
+                                    <div class="text-[10px] text-gray-400">{{ number_format($item['credit_share_percent'], 1) }}% dari total</div>
+                                @endif
+                            </td>
+                            <td class="px-4 py-4 align-middle text-right text-gray-700 font-medium">
+                                Rp{{ number_format($item['jasa_simpanan'], 0, ',', '.') }}
+                            </td>
+                            <td class="px-4 py-4 align-middle text-right font-medium {{ $item['jasa_pinjaman'] > 0 ? 'text-emerald-700' : 'text-gray-400' }}">
+                                Rp{{ number_format($item['jasa_pinjaman'], 0, ',', '.') }}
+                            </td>
+                            <td class="px-6 py-4 align-middle text-right font-extrabold text-kop-green">
+                                Rp{{ number_format($item['total_shu'], 0, ',', '.') }}
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="7" class="px-6 py-8 text-center text-gray-500 font-medium">Belum ada nasabah aktif.</td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                    @if(count($memberAllocations) > 0)
+                    <tfoot>
+                        <tr class="bg-gray-50/70 border-t border-gray-200 font-bold text-gray-800">
+                            <td colspan="2" class="px-6 py-4 text-xs uppercase tracking-wider">Total Keseluruhan</td>
+                            <td class="px-4 py-4 text-right">Rp{{ number_format($totalSavings, 0, ',', '.') }}</td>
+                            <td class="px-4 py-4 text-right">Rp{{ number_format($totalCreditContribution, 0, ',', '.') }}</td>
+                            <td class="px-4 py-4 text-right">Rp{{ number_format($jasaSimpananPool, 0, ',', '.') }}</td>
+                            <td class="px-4 py-4 text-right text-emerald-700">Rp{{ number_format($jasaPinjamanPool, 0, ',', '.') }}</td>
+                            <td class="px-6 py-4 text-right text-kop-green text-base">Rp{{ number_format($shuNasabahAmount, 0, ',', '.') }}</td>
+                        </tr>
+                    </tfoot>
+                    @endif
+                </table>
+            </div>
+        </div>
+
         <!-- Tabel Riwayat Distribusi SHU -->
         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <div class="px-6 py-5 border-b border-gray-50 bg-gray-50/50">
-                <h3 class="font-bold text-gray-800">Riwayat Pembagian SHU & Tutup Buku</h3>
+                <h3 class="font-bold text-gray-800">Riwayat Pembagian SHU &amp; Tutup Buku</h3>
             </div>
             
             <div class="overflow-x-auto">
