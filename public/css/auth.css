@@ -1,0 +1,1211 @@
+/* ==========================================================================
+   Authentication Pages (Login, Register, Password Reset, Verification)
+   ========================================================================== */
+
+@layer pages {
+    /* Shared Auth Guest Card Copy */
+    .auth-desc {
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: var(--gray-600);
+    }
+
+    .auth-session-status {
+        font-weight: 500;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: var(--green-600);
+    }
+
+    .auth-text-link {
+        text-decoration: underline;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: var(--gray-600);
+        border-radius: var(--radius-md);
+    }
+
+    .auth-text-link:hover {
+        color: var(--gray-900);
+    }
+
+    .auth-text-link:focus {
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--indigo-500);
+    }
+
+    .auth-remember-label {
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .auth-remember-text {
+        margin-inline-start: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--gray-600);
+    }
+
+    .auth-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-top: 1rem;
+    }
+
+    .auth-actions--between {
+        justify-content: space-between;
+    }
+
+    /* Login Role Tabs (legacy shared helper) */
+    .role-tabs {
+        display: flex;
+        margin-bottom: 1.5rem;
+        background-color: var(--gray-100);
+        border-radius: var(--radius-lg);
+        padding: 0.25rem;
+    }
+
+    .role-tab {
+        flex: 1 1 0%;
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        color: var(--gray-500);
+        transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .role-tab:hover:not(.is-active) {
+        color: var(--gray-700);
+    }
+
+    .role-tab.is-active {
+        background-color: var(--color-white);
+        box-shadow: var(--shadow-sm);
+        color: var(--indigo-700);
+        font-weight: 600;
+    }
+
+    /* ----------------------------------------------------------------------
+       Register Page (Unslopped — Single-Column Centered Warm Paper Ledger)
+       Direction: calm, exact, grounded · Figtree + IBM Plex Mono
+       ---------------------------------------------------------------------- */
+    .register-body {
+        --reg-bg: #f7f4ee;
+        --reg-surface: #fdfbf7;
+        --reg-raised: #efe9df;
+        --reg-hairline: rgba(31, 27, 22, 0.09);
+        --reg-hairline-strong: rgba(31, 27, 22, 0.16);
+        --reg-ink: #1f1b16;
+        --reg-ink-secondary: #5e554a;
+        --reg-ink-muted: #7b7266;
+        --reg-accent: #047857;
+        --reg-accent-hover: #065f46;
+        --reg-negative: #b91c1c;
+        --reg-negative-bg: #fdf3f2;
+        --reg-negative-border: rgba(185, 28, 28, 0.22);
+        --reg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+        font-family: 'Figtree', var(--font-sans);
+        color: var(--reg-ink);
+        background-color: var(--reg-bg);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px 40px;
+    }
+
+    @media (min-width: 640px) {
+        .register-body {
+            padding: 40px 24px;
+        }
+    }
+
+    .register-column {
+        width: 100%;
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        animation: loginEnter 320ms var(--reg-ease) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .register-column {
+            animation: none;
+        }
+    }
+
+    /* Top Navigation Row */
+    .register-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 4px;
+    }
+
+    .register-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--reg-ink);
+        border-radius: 6px;
+    }
+
+    .register-brand:focus-visible {
+        outline: 2px solid var(--reg-accent);
+        outline-offset: 4px;
+    }
+
+    .register-brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        background-color: #ffffff;
+        border: 1px solid var(--reg-hairline-strong);
+        padding: 3px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .register-brand-mark img,
+    .register-brand-mark svg {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .register-brand-logo {
+        height: 36px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+    }
+
+    .register-brand-name {
+        font-size: 16px;
+        line-height: 1;
+        font-weight: 600;
+        color: var(--reg-ink);
+        letter-spacing: 0;
+    }
+
+    .register-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 32px;
+        padding: 0 8px;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        color: var(--reg-ink-secondary);
+        transition: color 150ms var(--reg-ease), background-color 150ms var(--reg-ease);
+    }
+
+    .register-back-link svg {
+        width: 16px;
+        height: 16px;
+        color: currentColor;
+        flex-shrink: 0;
+    }
+
+    .register-back-link:hover {
+        color: var(--reg-ink);
+        background-color: var(--reg-raised);
+    }
+
+    .register-back-link:focus-visible {
+        outline: 2px solid var(--reg-accent);
+        outline-offset: 2px;
+    }
+
+    /* Main Card */
+    .register-card {
+        background-color: var(--reg-surface);
+        border: 1px solid var(--reg-hairline);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04), 0 8px 24px rgba(31, 27, 22, 0.05);
+    }
+
+    @media (min-width: 640px) {
+        .register-card {
+            padding: 32px;
+        }
+    }
+
+    /* Signature Ledger Meta Line */
+    .register-ledger-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--reg-hairline);
+    }
+
+    .register-ledger-code {
+        font-family: 'IBM Plex Mono', var(--font-mono);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+        color: var(--reg-ink-muted);
+        letter-spacing: 0.01em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Heading */
+    .register-header {
+        margin-bottom: 24px;
+    }
+
+    .register-heading {
+        font-size: 24px;
+        line-height: 1.25;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--reg-ink);
+    }
+
+    .register-subheading {
+        margin-top: 4px;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        color: var(--reg-ink-secondary);
+    }
+
+    /* Alert */
+    .register-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 400;
+        margin-bottom: 20px;
+    }
+
+    .register-alert svg {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        color: currentColor;
+    }
+
+    .register-alert--error {
+        background-color: var(--reg-negative-bg);
+        border-color: var(--reg-negative-border);
+        color: var(--reg-negative);
+    }
+
+    /* Fee Breakdown & Transfer Summary */
+    .register-summary {
+        background-color: var(--reg-raised);
+        border: 1px solid var(--reg-hairline);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 24px;
+    }
+
+    .register-summary-title {
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--reg-ink);
+        margin-bottom: 12px;
+    }
+
+    .register-fee-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .register-fee-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+    .register-fee-label {
+        color: var(--reg-ink-secondary);
+    }
+
+    .register-fee-note {
+        color: var(--reg-ink-muted);
+        font-size: 12px;
+    }
+
+    .register-fee-amount {
+        font-family: 'IBM Plex Mono', var(--font-mono);
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 400;
+        color: var(--reg-ink);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .register-fee-total {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--reg-hairline-strong);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--reg-ink);
+    }
+
+    .register-fee-total-amount {
+        font-family: 'IBM Plex Mono', var(--font-mono);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--reg-accent);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .register-bank-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 16px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--reg-hairline);
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+    .register-bank-meta {
+        color: var(--reg-ink-secondary);
+    }
+
+    .register-bank-number {
+        font-family: 'IBM Plex Mono', var(--font-mono);
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--reg-ink);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    /* Form Sections */
+    .register-section + .register-section {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid var(--reg-hairline);
+    }
+
+    .register-section-head {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .register-section-index {
+        font-family: 'IBM Plex Mono', var(--font-mono);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+        color: var(--reg-ink-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .register-section-title {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--reg-ink);
+    }
+
+    .register-field-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .register-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+        .register-grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* Form Controls */
+    .register-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .register-label {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--reg-ink);
+        letter-spacing: 0;
+    }
+
+    .register-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: max(1rem, 1em);
+        line-height: 1.4;
+        color: var(--reg-ink);
+        background-color: #ffffff;
+        border: 1px solid var(--reg-hairline-strong);
+        border-radius: 8px;
+        transition: border-color 150ms var(--reg-ease), box-shadow 150ms var(--reg-ease);
+    }
+
+    @media (pointer: coarse) {
+        .register-input {
+            min-height: 48px;
+        }
+    }
+
+    .register-input::placeholder {
+        color: var(--reg-ink-muted);
+    }
+
+    .register-input:hover:not(:focus):not(.is-invalid) {
+        border-color: rgba(31, 27, 22, 0.28);
+    }
+
+    .register-input:focus {
+        outline: none;
+        border-color: var(--reg-accent);
+        box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+    }
+
+    .register-input.is-invalid {
+        border-color: var(--reg-negative);
+        background-color: var(--reg-negative-bg);
+    }
+
+    .register-input.is-invalid:focus {
+        box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+    }
+
+    /* File Inputs */
+    .register-file {
+        width: 100%;
+        min-height: 44px;
+        padding: 6px 8px;
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--reg-ink-secondary);
+        background-color: #ffffff;
+        border: 1px solid var(--reg-hairline-strong);
+        border-radius: 8px;
+        transition: border-color 150ms var(--reg-ease), box-shadow 150ms var(--reg-ease);
+    }
+
+    .register-file:hover:not(:focus):not(.is-invalid) {
+        border-color: rgba(31, 27, 22, 0.28);
+    }
+
+    .register-file:focus-visible {
+        outline: none;
+        border-color: var(--reg-accent);
+        box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+    }
+
+    .register-file.is-invalid {
+        border-color: var(--reg-negative);
+        background-color: var(--reg-negative-bg);
+    }
+
+    .register-file::file-selector-button {
+        margin-right: 12px;
+        padding: 6px 10px;
+        border: 1px solid var(--reg-hairline);
+        border-radius: 4px;
+        background-color: var(--reg-raised);
+        color: var(--reg-ink);
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 150ms var(--reg-ease);
+    }
+
+    .register-file::file-selector-button:hover {
+        background-color: #e5ddd0;
+    }
+
+    .register-field-error {
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 400;
+        color: var(--reg-negative);
+    }
+
+    /* Terms Checkbox */
+    .register-terms {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin: 20px 0;
+    }
+
+    .register-checkbox {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        border-radius: 4px;
+        border: 1px solid var(--reg-hairline-strong);
+        background-color: #ffffff;
+        color: var(--reg-accent);
+        accent-color: var(--reg-accent);
+    }
+
+    .register-checkbox:focus-visible {
+        outline: 2px solid var(--reg-accent);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+
+    .register-terms-label {
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--reg-ink-secondary);
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .register-terms-emphasis {
+        color: var(--reg-ink);
+        font-weight: 500;
+    }
+
+    /* Submit Button */
+    .register-submit-btn {
+        width: 100%;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: #ffffff;
+        background-color: var(--reg-accent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        transition: background-color 150ms var(--reg-ease), transform 120ms var(--reg-ease);
+    }
+
+    .register-submit-btn:hover {
+        background-color: var(--reg-accent-hover);
+    }
+
+    .register-submit-btn:active {
+        transform: scale(0.985);
+    }
+
+    .register-submit-btn:focus-visible {
+        outline: 2px solid var(--reg-accent);
+        outline-offset: 2px;
+    }
+
+    /* Footer Login Prompt */
+    .register-footer {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid var(--reg-hairline);
+        text-align: center;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--reg-ink-secondary);
+    }
+
+    .register-login-link {
+        font-weight: 500;
+        color: var(--reg-accent);
+        margin-inline-start: 4px;
+        border-radius: 4px;
+        transition: color 150ms var(--reg-ease);
+    }
+
+    .register-login-link:hover {
+        color: var(--reg-accent-hover);
+        text-decoration: underline;
+    }
+
+    .register-login-link:focus-visible {
+        outline: 2px solid var(--reg-accent);
+        outline-offset: 2px;
+    }
+
+    /* Quiet Colophon Below Card */
+    .register-colophon {
+        text-align: center;
+        font-family: 'IBM Plex Mono', var(--font-mono);
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--reg-ink-muted);
+        letter-spacing: 0.01em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ----------------------------------------------------------------------
+       Login Page (Unslopped — Single-Column Centered Warm Paper Ledger)
+       Direction: calm, exact, grounded · Figtree + IBM Plex Mono
+       ---------------------------------------------------------------------- */
+    .login-body {
+        --login-bg: #f7f4ee;
+        --login-surface: #fdfbf7;
+        --login-raised: #efe9df;
+        --login-hairline: rgba(31, 27, 22, 0.09);
+        --login-hairline-strong: rgba(31, 27, 22, 0.16);
+        --login-ink: #1f1b16;
+        --login-ink-secondary: #5e554a;
+        --login-ink-muted: #7b7266;
+        --login-accent: #047857;
+        --login-accent-hover: #065f46;
+        --login-positive: #15803d;
+        --login-positive-bg: #f0f9f4;
+        --login-positive-border: rgba(21, 128, 61, 0.2);
+        --login-negative: #b91c1c;
+        --login-negative-bg: #fdf3f2;
+        --login-negative-border: rgba(185, 28, 28, 0.22);
+        --login-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+        font-family: 'Figtree', var(--font-sans);
+        color: var(--login-ink);
+        background-color: var(--login-bg);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+    }
+
+    .login-column {
+        width: 100%;
+        max-width: 432px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        animation: loginEnter 320ms var(--login-ease) both;
+    }
+
+    @keyframes loginEnter {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .login-column {
+            animation: none;
+        }
+    }
+
+    /* Top Navigation Row */
+    .login-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 4px;
+    }
+
+    .login-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--login-ink);
+        border-radius: 6px;
+    }
+
+    .login-brand:focus-visible {
+        outline: 2px solid var(--login-accent);
+        outline-offset: 4px;
+    }
+
+    .login-brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        background-color: #ffffff;
+        border: 1px solid var(--login-hairline-strong);
+        padding: 3px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .login-brand-mark img,
+    .login-brand-mark svg {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .login-brand-logo {
+        height: 36px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+    }
+
+    .login-brand-name {
+        font-size: 16px;
+        line-height: 1;
+        font-weight: 600;
+        color: var(--login-ink);
+        letter-spacing: 0;
+    }
+
+    .login-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 8px;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        color: var(--login-ink-secondary);
+        transition: color 150ms var(--login-ease), background-color 150ms var(--login-ease);
+    }
+
+    .login-back-link svg {
+        width: 16px;
+        height: 16px;
+        color: currentColor;
+        flex-shrink: 0;
+    }
+
+    .login-back-link:hover {
+        color: var(--login-ink);
+        background-color: var(--login-raised);
+    }
+
+    .login-back-link:focus-visible {
+        outline: 2px solid var(--login-accent);
+        outline-offset: 2px;
+    }
+
+    /* Main Card */
+    .login-card {
+        background-color: var(--login-surface);
+        border: 1px solid var(--login-hairline);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04), 0 8px 24px rgba(31, 27, 22, 0.05);
+    }
+
+    @media (min-width: 640px) {
+        .login-card {
+            padding: 32px;
+        }
+    }
+
+    /* Signature Ledger Meta Line */
+    .login-ledger-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--login-hairline);
+    }
+
+    .login-ledger-code {
+        font-family: 'IBM Plex Mono', var(--font-mono);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 400;
+        color: var(--login-ink-muted);
+        letter-spacing: 0.01em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Heading */
+    .login-header {
+        margin-bottom: 24px;
+    }
+
+    .login-heading {
+        font-size: 24px;
+        line-height: 1.25;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--login-ink);
+    }
+
+    .login-subheading {
+        margin-top: 4px;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        color: var(--login-ink-secondary);
+    }
+
+    /* Alerts */
+    .login-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 400;
+        margin-bottom: 20px;
+    }
+
+    .login-alert svg {
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        color: currentColor;
+    }
+
+    .login-alert--success {
+        background-color: var(--login-positive-bg);
+        border-color: var(--login-positive-border);
+        color: var(--login-positive);
+    }
+
+    .login-alert--error {
+        background-color: var(--login-negative-bg);
+        border-color: var(--login-negative-border);
+        color: var(--login-negative);
+    }
+
+    /* Segmented Role Switcher (outer 10px - pad 4px = inner 6px) */
+    .login-role-switch {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+        padding: 4px;
+        margin-bottom: 24px;
+        background-color: var(--login-raised);
+        border: 1px solid var(--login-hairline);
+        border-radius: 10px;
+    }
+
+    .login-role-btn {
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 12px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        color: var(--login-ink-secondary);
+        transition: color 150ms var(--login-ease), background-color 150ms var(--login-ease), border-color 150ms var(--login-ease), box-shadow 150ms var(--login-ease);
+    }
+
+    .login-role-btn:hover:not(.is-active) {
+        color: var(--login-ink);
+    }
+
+    .login-role-btn:focus-visible {
+        outline: 2px solid var(--login-accent);
+        outline-offset: 2px;
+    }
+
+    .login-role-btn.is-active {
+        background-color: var(--login-surface);
+        color: var(--login-ink);
+        font-weight: 500;
+        border-color: var(--login-hairline);
+        box-shadow: 0 1px 2px rgba(31, 27, 22, 0.06);
+    }
+
+    /* Form Controls */
+    .login-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .login-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .login-label {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--login-ink);
+        letter-spacing: 0;
+    }
+
+    .login-forgot-link {
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 400;
+        color: var(--login-ink-secondary);
+        border-radius: 4px;
+        transition: color 150ms var(--login-ease);
+    }
+
+    .login-forgot-link:hover {
+        color: var(--login-accent);
+    }
+
+    .login-forgot-link:focus-visible {
+        outline: 2px solid var(--login-accent);
+        outline-offset: 2px;
+    }
+
+    .login-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .login-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: max(1rem, 1em);
+        line-height: 1.4;
+        color: var(--login-ink);
+        background-color: #ffffff;
+        border: 1px solid var(--login-hairline-strong);
+        border-radius: 8px;
+        transition: border-color 150ms var(--login-ease), box-shadow 150ms var(--login-ease);
+    }
+
+    @media (pointer: coarse) {
+        .login-input {
+            min-height: 48px;
+        }
+    }
+
+    .login-input--password {
+        padding-right: 44px;
+    }
+
+    .login-input::placeholder {
+        color: var(--login-ink-muted);
+    }
+
+    .login-input:hover:not(:focus):not(.is-invalid) {
+        border-color: rgba(31, 27, 22, 0.28);
+    }
+
+    .login-input:focus {
+        outline: none;
+        border-color: var(--login-accent);
+        box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+    }
+
+    .login-input.is-invalid {
+        border-color: var(--login-negative);
+        background-color: var(--login-negative-bg);
+    }
+
+    .login-input.is-invalid:focus {
+        box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+    }
+
+    .login-password-toggle {
+        position: absolute;
+        right: 4px;
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        color: var(--login-ink-muted);
+        transition: color 150ms var(--login-ease), background-color 150ms var(--login-ease);
+    }
+
+    .login-password-toggle svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .login-password-toggle:hover {
+        color: var(--login-ink);
+        background-color: var(--login-raised);
+    }
+
+    .login-password-toggle:focus-visible {
+        outline: 2px solid var(--login-accent);
+        outline-offset: 2px;
+    }
+
+    .login-field-error {
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 400;
+        color: var(--login-negative);
+    }
+
+    /* Remember Me */
+    .login-remember-row {
+        display: flex;
+        align-items: center;
+        margin: 16px 0 20px;
+    }
+
+    .login-remember-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--login-ink-secondary);
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .login-checkbox {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1px solid var(--login-hairline-strong);
+        background-color: #ffffff;
+        color: var(--login-accent);
+        accent-color: var(--login-accent);
+    }
+
+    .login-checkbox:focus-visible {
+        outline: 2px solid var(--login-accent);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+
+    /* Submit Button */
+    .login-submit-btn {
+        width: 100%;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: #ffffff;
+        background-color: var(--login-accent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        transition: background-color 150ms var(--login-ease), transform 120ms var(--login-ease), opacity 150ms var(--login-ease);
+    }
+
+    .login-submit-btn:hover:not(:disabled) {
+        background-color: var(--login-accent-hover);
+    }
+
+    .login-submit-btn:active:not(:disabled) {
+        transform: scale(0.985);
+    }
+
+    .login-submit-btn:focus-visible {
+        outline: 2px solid var(--login-accent);
+        outline-offset: 2px;
+    }
+
+    .login-submit-btn:disabled {
+        opacity: 0.72;
+        cursor: wait;
+    }
+
+    /* Footer Register Prompt */
+    .login-footer {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid var(--login-hairline);
+        text-align: center;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--login-ink-secondary);
+    }
+
+    .login-register-link {
+        font-weight: 500;
+        color: var(--login-accent);
+        margin-inline-start: 4px;
+        border-radius: 4px;
+        transition: color 150ms var(--login-ease);
+    }
+
+    .login-register-link:hover {
+        color: var(--login-accent-hover);
+        text-decoration: underline;
+    }
+
+    .login-register-link:focus-visible {
+        outline: 2px solid var(--login-accent);
+        outline-offset: 2px;
+    }
+
+    /* Quiet Colophon Below Card */
+    .login-colophon {
+        text-align: center;
+        font-family: 'IBM Plex Mono', var(--font-mono);
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--login-ink-muted);
+        letter-spacing: 0.01em;
+        font-variant-numeric: tabular-nums;
+    }
+}

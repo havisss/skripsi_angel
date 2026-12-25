@@ -1,0 +1,456 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17">
+  <diagram id="dfd-level-1-koperasi" name="DFD Level 1">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1420" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b&gt;DFD LEVEL 1 — SISTEM INFORMASI SIMPAN PINJAM BERBASIS WEBSITE PADA SARASEHAN KOPERASI MANDIRI&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1160" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== EXTERNAL ENTITIES ==================== -->
+        <mxCell id="E_NASABAH" value="MEMBER" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="50" y="340" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="E_ADMIN" value="MANAGER" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="50" y="940" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== PROCESSES (1.0 - 7.0) ==================== -->
+        <mxCell id="P1" value="&lt;b&gt;1.0&lt;/b&gt;&lt;br&gt;Autentikasi, Registrasi&lt;br&gt;&amp;amp; Manajemen Akun" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="100" width="230" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="P2" value="&lt;b&gt;2.0&lt;/b&gt;&lt;br&gt;Pengelolaan Simpanan" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="280" width="230" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="P3" value="&lt;b&gt;3.0&lt;/b&gt;&lt;br&gt;Pengajuan &amp;amp; Persetujuan&lt;br&gt;Pinjaman" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="460" width="230" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="P4" value="&lt;b&gt;4.0&lt;/b&gt;&lt;br&gt;Pembayaran &amp;amp; Verifikasi&lt;br&gt;Cicilan" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="640" width="230" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="P5" value="&lt;b&gt;5.0&lt;/b&gt;&lt;br&gt;Dashboard, Notifikasi&lt;br&gt;&amp;amp; Pelaporan" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="820" width="230" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="P6" value="&lt;b&gt;6.0&lt;/b&gt;&lt;br&gt;Pengelolaan Master&lt;br&gt;Aturan Pinjaman" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="1000" width="230" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="P7" value="&lt;b&gt;7.0&lt;/b&gt;&lt;br&gt;Pengelolaan &amp;amp; Distribusi&lt;br&gt;SHU (Tutup Buku)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="1180" width="230" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== DATA STORES (D1 - D7) ==================== -->
+        <mxCell id="D1" value="&lt;b&gt;D1&lt;/b&gt; | users" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="118" width="260" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="D2" value="&lt;b&gt;D2&lt;/b&gt; | savings_transactions" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="298" width="260" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="D3" value="&lt;b&gt;D3&lt;/b&gt; | loans" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="478" width="260" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="D4" value="&lt;b&gt;D4&lt;/b&gt; | installments" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="658" width="260" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="D5" value="&lt;b&gt;D5&lt;/b&gt; | notifications" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="838" width="260" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="D6" value="&lt;b&gt;D6&lt;/b&gt; | loan_rules" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="1018" width="260" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="D7" value="&lt;b&gt;D7&lt;/b&gt; | shu_settings &amp;amp; shu_distributions" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="1198" width="260" height="64" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== FLOWS: NASABAH <-> PROCESSES ==================== -->
+        <!-- Nasabah <-> P1 -->
+        <mxCell id="F_N_P1_in" value="Data pendaftaran, login &amp; profil" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_NASABAH" target="P1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P1_N_out" value="Status akun &amp; info profil" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.55;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="P1" target="E_NASABAH">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Nasabah <-> P2 -->
+        <mxCell id="F_N_P2_in" value="Data setoran simpanan &amp; bukti transfer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_NASABAH" target="P2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="356" />
+              <mxPoint x="300" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P2_N_out" value="Riwayat, saldo simpanan &amp; info SHU" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.55;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="P2" target="E_NASABAH">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="335" />
+              <mxPoint x="340" y="372" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Nasabah <-> P3 -->
+        <mxCell id="F_N_P3_in" value="Data pengajuan pinjaman &amp; dokumen" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_NASABAH" target="P3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="392" />
+              <mxPoint x="320" y="490" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P3_N_out" value="Riwayat &amp; status pinjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.55;exitDx=0;exitDy=0;entryX=1;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="P3" target="E_NASABAH">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="515" />
+              <mxPoint x="290" y="408" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Nasabah <-> P4 -->
+        <mxCell id="F_N_P4_in" value="Bukti pembayaran angsuran" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_NASABAH" target="P4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="670" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P4_N_out" value="Detail pinjaman &amp; jadwal angsuran" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;exitX=0;exitY=0.55;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="P4" target="E_NASABAH">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Nasabah <-> P5 -->
+        <mxCell id="F_N_P5_bi" value="Permintaan dashboard &amp; notifikasi / Ringkasan &amp; notifikasi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_NASABAH" target="P5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="93" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== FLOWS: ADMIN <-> PROCESSES ==================== -->
+        <!-- Admin <-> P1 -->
+        <mxCell id="F_A_P1_bi" value="Data login, aktivasi anggota &amp; pegawai baru / Daftar anggota &amp; pegawai" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b91c1c;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_ADMIN" target="P1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="900" />
+              <mxPoint x="460" y="900" />
+              <mxPoint x="460" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin <-> P2 -->
+        <mxCell id="F_A_P2_bi" value="Persetujuan / penolakan simpanan / Daftar setoran" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b91c1c;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_ADMIN" target="P2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="915" />
+              <mxPoint x="490" y="915" />
+              <mxPoint x="490" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin <-> P3 -->
+        <mxCell id="F_A_P3_bi" value="Persetujuan / penolakan pinjaman / Daftar pinjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b91c1c;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.15;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_ADMIN" target="P3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="952" />
+              <mxPoint x="520" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin <-> P4 -->
+        <mxCell id="F_A_P4_bi" value="Validasi / penolakan angsuran / Daftar pembayaran" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b91c1c;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_ADMIN" target="P4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="968" />
+              <mxPoint x="550" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin <-> P5 -->
+        <mxCell id="F_A_P5_bi" value="Permintaan laporan &amp; notifikasi / Ringkasan, notifikasi &amp; laporan CSV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b91c1c;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.55;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_ADMIN" target="P5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="984" />
+              <mxPoint x="580" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin <-> P6 -->
+        <mxCell id="F_A_P6_bi" value="Data master aturan pinjaman / Daftar aturan pinjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b91c1c;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_ADMIN" target="P6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="1004" />
+              <mxPoint x="320" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Admin <-> P7 -->
+        <mxCell id="F_A_P7_bi" value="Pengaturan persentase &amp; eksekusi SHU / Estimasi &amp; riwayat SHU" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b91c1c;strokeWidth=1.4;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="E_ADMIN" target="P7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="1230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== FLOWS: PROCESSES <-> DATA STORES ==================== -->
+        <!-- P1 <-> D1, D2 -->
+        <mxCell id="F_P1_D1" value="Baca/simpan akun, status aktif, saldo awal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="P1" target="D1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F_P1_D2" value="Catat simpanan pokok &amp; wajib awal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="P1" target="D2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="175" />
+              <mxPoint x="1030" y="311" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P2 <-> D2, D1, D5 -->
+        <mxCell id="F_P2_D2" value="Simpan &amp; update status setoran" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P2" target="D2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F_P2_D1" value="Tambah saldo simpanan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="P2" target="D1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="305" />
+              <mxPoint x="1080" y="163" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P2_D5" value="Notifikasi setoran" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="P2" target="D5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1290" y="355" />
+              <mxPoint x="1290" y="851" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P3 <-> D3, D1, D2, D4, D5, D6 -->
+        <mxCell id="F_P3_D3" value="Simpan &amp; update status pinjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P3" target="D3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F_P3_D1" value="Update rekening &amp; saldo wajib" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.88;entryDx=0;entryDy=0;" edge="1" parent="1" source="P3" target="D1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140" y="480" />
+              <mxPoint x="1140" y="174" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P3_D2" value="Catat potongan simpanan wajib" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="P3" target="D2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="495" />
+              <mxPoint x="1060" y="349" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P3_D4" value="Auto-generate jadwal cicilan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.68;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="P3" target="D4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="528" />
+              <mxPoint x="1040" y="671" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P3_D5" value="Notifikasi pinjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.82;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="P3" target="D5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="542" />
+              <mxPoint x="1250" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_D6_P3" value="Aturan plafon, tenor, bunga &amp; potongan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=0;exitY=0.2;exitDx=0;exitDy=0;entryX=0.92;entryY=0.92;entryDx=0;entryDy=0;" edge="1" parent="1" source="D6" target="P3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="1031" />
+              <mxPoint x="1330" y="565" />
+              <mxPoint x="872" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P4 <-> D4, D3, D5 -->
+        <mxCell id="F_P4_D4" value="Update bukti &amp; status cicilan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P4" target="D4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F_P4_D3" value="Cek pinjaman &amp; update paid_off" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="P4" target="D3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="665" />
+              <mxPoint x="1100" y="529" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P4_D5" value="Notifikasi cicilan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.48;entryDx=0;entryDy=0;" edge="1" parent="1" source="P4" target="D5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="715" />
+              <mxPoint x="1040" y="869" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P5 <-> D5 + reads D1, D2, D3, D4, D6 -->
+        <mxCell id="F_P5_D5" value="Baca &amp; tandai notifikasi dibaca" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.65;entryDx=0;entryDy=0;" edge="1" parent="1" source="P5" target="D5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F_D1_P5" value="Data nasabah &amp; saldo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=0;exitY=0.15;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="D1" target="P5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1365" y="128" />
+              <mxPoint x="1365" y="810" />
+              <mxPoint x="950" y="810" />
+              <mxPoint x="950" y="840" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_D2_P5" value="Data simpanan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=0;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="D2" target="P5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="340" />
+              <mxPoint x="1350" y="820" />
+              <mxPoint x="965" y="820" />
+              <mxPoint x="965" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_D3_P5" value="Data pinjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=0;exitY=0.65;exitDx=0;exitDy=0;entryX=1;entryY=0.38;entryDx=0;entryDy=0;" edge="1" parent="1" source="D3" target="P5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="520" />
+              <mxPoint x="1210" y="858" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_D4_P5" value="Data tagihan cicilan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.45;entryDx=0;entryDy=0;" edge="1" parent="1" source="D4" target="P5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="709" />
+              <mxPoint x="1160" y="865" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_D6_P5" value="Data aturan (laporan)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;dashed=1;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="D6" target="P5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="1040" />
+              <mxPoint x="1120" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- P6 <-> D6 -->
+        <mxCell id="F_P6_D6" value="Baca &amp; simpan master aturan pinjaman" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P6" target="D6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- P7 <-> D7, D1, D2, D3, D4, D6 -->
+        <mxCell id="F_P7_D7" value="Baca/simpan setting &amp; log distribusi SHU" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P7" target="D7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="F_D6_P7" value="Persentase biaya admin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="D6" target="P7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="1069" />
+              <mxPoint x="1100" y="1205" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P7_D4" value="Baca bunga paid &amp; tandai shu_distributed_at" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=0.95;exitY=0.12;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="P7" target="D4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="1192" />
+              <mxPoint x="1180" y="750" />
+              <mxPoint x="1550" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P7_D3" value="Baca biaya admin &amp; tandai shu_distributed_at" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;startArrow=classic;startFill=1;endArrow=classic;endFill=1;exitX=1;exitY=0.72;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P7" target="D3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="1252" />
+              <mxPoint x="1020" y="1310" />
+              <mxPoint x="1715" y="1310" />
+              <mxPoint x="1715" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_P7_D2" value="Catat riwayat pembagian SHU nasabah" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=0.85;exitY=0.9;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="P7" target="D2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="855" y="1340" />
+              <mxPoint x="1730" y="1340" />
+              <mxPoint x="1730" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F_D1_P7" value="Data saldo simpanan nasabah aktif" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#ffffff;endArrow=classic;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="D1" target="P7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1745" y="150" />
+              <mxPoint x="1745" y="1370" />
+              <mxPoint x="775" y="1370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== LEGEND ==================== -->
+        <mxCell id="LEGEND_BOX" value="&lt;b&gt;Keterangan Simbol DFD&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#f9fafb;strokeColor=#9ca3af;strokeWidth=1;fontSize=11;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1200" width="240" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="LEG_E" value="Entitas Eksternal" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1235" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="LEG_P" value="Proses" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1272" width="110" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="LEG_D" value="D1 | Data Store" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1314" width="110" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="LEG_NOTE" value="Garis putus-putus = baca data untuk Dashboard/Laporan" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=9;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="65" y="1346" width="220" height="22" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

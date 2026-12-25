@@ -1,18 +1,18 @@
 <x-app-layout>
     <x-slot name="header">
-        Master Data: Aturan Pinjaman
+        Master paket
     </x-slot>
 
-    <div class="space-y-6">
+    <div class="page-stack">
         @if (session('success'))
-            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-xl">
+            <div class="alert alert--success" role="status">
                 {{ session('success') }}
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl">
-                <ul class="list-disc list-inside">
+            <div class="alert alert--error" role="alert">
+                <ul class="alert-list">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -20,93 +20,93 @@
             </div>
         @endif
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="split-grid-1-2">
             <!-- Tambah Aturan Baru (Form) -->
-            <div class="lg:col-span-1">
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div class="px-6 py-4 border-b border-gray-50 bg-gray-50/50">
-                        <h3 class="font-bold text-gray-800">Tambah Paket Pinjaman</h3>
+            <div class="col-span-1-lg">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Tambah paket pinjaman</h3>
                     </div>
-                    <form action="{{ route('admin.rules.store') }}" method="POST" class="p-6 space-y-4">
+                    <form action="{{ route('admin.rules.store') }}" method="POST" class="card-body form-stack">
                         @csrf
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Plafon Minimal (Rp)</label>
-                            <input type="number" name="min_plafon" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5" placeholder="Contoh: 1000000">
+                            <label for="min_plafon" class="form-label">Plafon minimal (Rp)</label>
+                            <input id="min_plafon" type="number" name="min_plafon" required min="0" class="form-input font-mono-num" placeholder="1000000">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Plafon Maksimal (Rp)</label>
-                            <input type="number" name="max_plafon" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5" placeholder="Contoh: 10000000">
+                            <label for="max_plafon" class="form-label">Plafon maksimal (Rp)</label>
+                            <input id="max_plafon" type="number" name="max_plafon" required min="0" class="form-input font-mono-num" placeholder="10000000">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Tenor (Bulan)</label>
-                            <input type="number" name="tenor_months" required min="1" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5">
+                            <label for="tenor_months" class="form-label">Tenor (bulan)</label>
+                            <input id="tenor_months" type="number" name="tenor_months" required min="1" class="form-input font-mono-num">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Bunga per Bulan (%)</label>
-                            <input type="number" step="0.01" name="interest_rate_monthly" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5">
+                            <label for="interest_rate_monthly" class="form-label">Bunga per bulan (%)</label>
+                            <input id="interest_rate_monthly" type="number" step="0.01" name="interest_rate_monthly" required min="0" class="form-input font-mono-num">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Potongan Admin (%)</label>
-                            <input type="number" step="0.01" name="admin_fee_percent" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5">
+                            <label for="admin_fee_percent" class="form-label">Potongan admin (%)</label>
+                            <input id="admin_fee_percent" type="number" step="0.01" name="admin_fee_percent" required min="0" class="form-input font-mono-num">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Potongan Asuransi (%)</label>
-                            <input type="number" step="0.01" name="insurance_fee_percent" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5">
+                            <label for="insurance_fee_percent" class="form-label">Potongan asuransi (%)</label>
+                            <input id="insurance_fee_percent" type="number" step="0.01" name="insurance_fee_percent" required min="0" class="form-input font-mono-num">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">Potongan Simpanan Wajib (Rp)</label>
-                            <input type="number" name="mandatory_savings_flat" required min="0" class="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5" placeholder="Contoh: 300000">
+                            <label for="mandatory_savings_flat" class="form-label">Potongan simpanan wajib (Rp)</label>
+                            <input id="mandatory_savings_flat" type="number" name="mandatory_savings_flat" required min="0" class="form-input font-mono-num" placeholder="300000">
                         </div>
-                        <div class="flex items-center pt-2">
-                            <input type="checkbox" name="is_active" id="is_active" value="1" checked class="w-4 h-4 text-orange-600 bg-gray-100 border-gray-300 rounded focus:ring-orange-500">
-                            <label for="is_active" class="ml-2 text-sm font-medium text-gray-900">Jadikan Paket Aktif</label>
+                        <div class="flex-gap-2 mt-2">
+                            <input type="checkbox" name="is_active" id="is_active" value="1" checked class="form-checkbox">
+                            <label for="is_active" class="text-sm font-medium text-dark">Jadikan paket aktif</label>
                         </div>
-                        <button type="submit" class="w-full bg-gray-900 hover:bg-black text-white font-bold py-3 px-4 rounded-xl transition duration-200 shadow-lg mt-4">
-                            Simpan Paket Baru
+                        <button type="submit" class="btn btn-dark btn-full mt-2">
+                            Simpan paket baru
                         </button>
                     </form>
                 </div>
             </div>
 
             <!-- Daftar Aturan -->
-            <div class="lg:col-span-2">
-                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div class="px-6 py-4 border-b border-gray-50 flex justify-between items-center bg-gray-50/50">
-                        <h3 class="font-bold text-gray-800">Daftar Paket / Aturan Pinjaman</h3>
+            <div class="col-span-2-lg">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Daftar paket pinjaman</h3>
                     </div>
-                    
-                    <div class="p-6">
-                        <div class="grid gap-4">
+
+                    <div class="card-body">
+                        <div class="rule-list">
                             @foreach($rules as $rule)
-                                <div class="border {{ $rule->is_active ? 'border-orange-200 bg-orange-50/30' : 'border-gray-200 bg-gray-50 opacity-75' }} rounded-xl p-5 flex flex-col md:flex-row justify-between items-center transition">
-                                    <div class="mb-4 md:mb-0">
-                                        <div class="flex items-center space-x-3 mb-2">
-                                            <h4 class="font-black text-xl text-gray-900">Tenor {{ $rule->tenor_months }} Bulan</h4>
+                                <div class="rule-card {{ $rule->is_active ? 'rule-card--active' : 'rule-card--inactive' }}">
+                                    <div>
+                                        <div class="rule-card-head">
+                                            <h4 class="rule-card-title">Tenor {{ $rule->tenor_months }} bulan</h4>
                                             @if($rule->is_active)
-                                                <span class="bg-green-100 text-green-700 text-xs font-bold px-2.5 py-0.5 rounded-full">Aktif</span>
+                                                <span class="badge badge--green">Aktif</span>
                                             @else
-                                                <span class="bg-gray-200 text-gray-600 text-xs font-bold px-2.5 py-0.5 rounded-full">Nonaktif</span>
+                                                <span class="badge badge--gray">Nonaktif</span>
                                             @endif
                                         </div>
-                                        <div class="mb-2 text-xs font-bold text-gray-500 uppercase tracking-wide">
-                                            Plafon: Rp{{ number_format($rule->min_plafon, 0, ',', '.') }} - Rp{{ number_format($rule->max_plafon, 0, ',', '.') }}
+                                        <div class="rule-card-plafon">
+                                            Plafon Rp{{ number_format($rule->min_plafon, 0, ',', '.') }} – Rp{{ number_format($rule->max_plafon, 0, ',', '.') }}
                                         </div>
-                                        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                                            <p class="text-gray-600"><span class="font-semibold text-gray-800">Bunga:</span> {{ $rule->interest_rate_monthly }}%/bln</p>
-                                            <p class="text-gray-600"><span class="font-semibold text-gray-800">Admin:</span> {{ $rule->admin_fee_percent }}%</p>
-                                            <p class="text-gray-600"><span class="font-semibold text-gray-800">Asuransi:</span> {{ $rule->insurance_fee_percent }}%</p>
-                                            <p class="text-gray-600"><span class="font-semibold text-gray-800">S. Wajib:</span> Rp{{ number_format($rule->mandatory_savings_flat, 0, ',', '.') }}</p>
+                                        <div class="rule-specs-row">
+                                            <p><span>Bunga</span> {{ $rule->interest_rate_monthly }}%/bln</p>
+                                            <p><span>Admin</span> {{ $rule->admin_fee_percent }}%</p>
+                                            <p><span>Asuransi</span> {{ $rule->insurance_fee_percent }}%</p>
+                                            <p><span>Simpanan wajib</span> Rp{{ number_format($rule->mandatory_savings_flat, 0, ',', '.') }}</p>
                                         </div>
                                     </div>
                                     <div>
                                         <form action="{{ route('admin.rules.toggle', $rule->id) }}" method="POST">
                                             @csrf
                                             @if($rule->is_active)
-                                                <button type="submit" class="bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-bold py-2 px-4 rounded-lg transition shadow-sm">
+                                                <button type="submit" class="btn btn-outline-gray">
                                                     Nonaktifkan
                                                 </button>
                                             @else
-                                                <button type="submit" class="bg-orange-100 border border-orange-200 text-orange-700 hover:bg-orange-200 text-sm font-bold py-2 px-4 rounded-lg transition shadow-sm">
+                                                <button type="submit" class="btn btn-soft-orange">
                                                     Aktifkan
                                                 </button>
                                             @endif
