@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Loan;
 use App\Models\SavingsTransaction;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class AdminReportController extends Controller
 {
@@ -15,14 +16,14 @@ class AdminReportController extends Controller
         // Metrik Ringkasan untuk Dashboard Laporan
         $totalLoansDisbursed = Loan::whereIn('status', ['active', 'paid_off'])->sum('net_disbursement');
         $totalSavings = User::sum('balance_wajib') + User::sum('balance_sukarela') + User::sum('balance_pokok');
-        
+
         $activeLoansCount = Loan::where('status', 'active')->count();
         $totalMembers = User::where('role', 'member')->count();
 
         return view('admin.reports.index', compact(
-            'totalLoansDisbursed', 
-            'totalSavings', 
-            'activeLoansCount', 
+            'totalLoansDisbursed',
+            'totalSavings',
+            'activeLoansCount',
             'totalMembers'
         ));
     }
@@ -30,89 +31,62 @@ class AdminReportController extends Controller
     public function exportLoans()
     {
         $loans = Loan::with(['user', 'rule'])->orderBy('created_at', 'desc')->get();
-        
-        $filename = "laporan_pinjaman_" . date('Y-m-d') . ".csv";
-        $headers = [
-            "Content-type"        => "text/csv",
-            "Content-Disposition" => "attachment; filename=$filename",
-            "Pragma"              => "no-cache",
-            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
-            "Expires"             => "0"
-        ];
 
-        $columns = [
-            'ID Pinjaman', 'Tanggal Pengajuan', 'Nama Nasabah', 'Email Nasabah', 
-            'Plafon', 'Tenor (Bulan)', 'Pencairan Bersih', 'Total Potongan', 'Status'
-        ];
+        $totalPrincipal = $loans->sum('principal_amount');
+        $totalDeduction = $loans->sum('total_deduction');
+        $totalDisbursement = $loans->sum('net_disbursement');
+        $activeCount = $loans->where('status', 'active')->count();
 
-        $callback = function() use($loans, $columns) {
-            $file = fopen('php://output', 'w');
-            // Add UTF-8 BOM for Excel regional settings compatibility
-            fwrite($file, "\xEF\xBB\xBF");
-            fputcsv($file, $columns, ';');
+        $pdf = Pdf::loadView('admin.reports.pdf.loans', [
+            'loans' => $loans,
+            'totalPrincipal' => $totalPrincipal,
+            'totalDeduction' => $totalDeduction,
+            'totalDisbursement' => $totalDisbursement,
+            'activeCount' => $activeCount,
+            'printedAt' => Carbon::now()->translatedFormat('d F Y, H:i') . ' WIB',
+            'printedBy' => Auth::user()->name ?? 'Administrator',
+            'logoDataUri' => $this->getLogoDataUri(),
+        ])->setPaper('a4', 'landscape');
 
-            foreach ($loans as $loan) {
-                $row = [
-                    $loan->id,
-                    $loan->created_at->format('Y-m-d H:i'),
-                    $loan->user->name ?? 'N/A',
-                    $loan->user->email ?? 'N/A',
-                    $loan->principal_amount,
-                    $loan->rule->tenor_months ?? 0,
-                    $loan->net_disbursement,
-                    $loan->total_deduction,
-                    ucfirst($loan->status)
-                ];
-                fputcsv($file, $row, ';');
-            }
-
-            fclose($file);
-        };
-
-        return response()->stream($callback, 200, $headers);
+        return $pdf->download('laporan_pinjaman_' . date('Y-m-d') . '.pdf');
     }
 
     public function exportSavings()
     {
         $transactions = SavingsTransaction::with('user')->orderBy('created_at', 'desc')->get();
-        
-        $filename = "laporan_simpanan_" . date('Y-m-d') . ".csv";
-        $headers = [
-            "Content-type"        => "text/csv",
-            "Content-Disposition" => "attachment; filename=$filename",
-            "Pragma"              => "no-cache",
-            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
-            "Expires"             => "0"
-        ];
 
-        $columns = [
-            'ID Transaksi', 'Tanggal', 'Nama Nasabah', 'Email Nasabah', 
-            'Jenis Simpanan', 'Kredit/Debit', 'Nominal', 'Status'
-        ];
+        $approved = $transactions->where('status', 'approved');
+        $totalCredit = $approved->where('type_trx', 'credit')->sum('amount');
+        $totalDebit = $approved->where('type_trx', 'debit')->sum('amount');
+        $netAmount = $totalCredit - $totalDebit;
+        $approvedCount = $approved->count();
 
-        $callback = function() use($transactions, $columns) {
-            $file = fopen('php://output', 'w');
-            // Add UTF-8 BOM for Excel regional settings compatibility
-            fwrite($file, "\xEF\xBB\xBF");
-            fputcsv($file, $columns, ';');
+        $pdf = Pdf::loadView('admin.reports.pdf.savings', [
+            'transactions' => $transactions,
+            'totalCredit' => $totalCredit,
+            'totalDebit' => $totalDebit,
+            'netAmount' => $netAmount,
+            'approvedCount' => $approvedCount,
+            'printedAt' => Carbon::now()->translatedFormat('d F Y, H:i') . ' WIB',
+            'printedBy' => Auth::user()->name ?? 'Administrator',
+            'logoDataUri' => $this->getLogoDataUri(),
+        ])->setPaper('a4', 'landscape');
 
-            foreach ($transactions as $trx) {
-                $row = [
-                    $trx->id,
-                    $trx->created_at->format('Y-m-d H:i'),
-                    $trx->user->name ?? 'N/A',
-                    $trx->user->email ?? 'N/A',
-                    ucfirst($trx->type),
-                    $trx->type_trx === 'credit' ? 'Kredit (Masuk)' : 'Debit (Tarik)',
-                    $trx->amount,
-                    ucfirst($trx->status)
-                ];
-                fputcsv($file, $row, ';');
-            }
+        return $pdf->download('laporan_simpanan_' . date('Y-m-d') . '.pdf');
+    }
 
-            fclose($file);
-        };
+    private function getLogoDataUri(): ?string
+    {
+        $logoPath = public_path('images/logo/sarasehan-logo.png');
+        if (! is_file($logoPath)) {
+            return null;
+        }
 
-        return response()->stream($callback, 200, $headers);
+        $data = file_get_contents($logoPath);
+        if ($data === false) {
+            return null;
+        }
+
+        return 'data:image/png;base64,' . base64_encode($data);
     }
 }

@@ -18,14 +18,38 @@
         <!-- Promo Ticker Bar -->
         <div class="promo-ticker">
             <div class="ticker-track">
-                <span class="ticker-item">🎉 PROMO: Bunga Pinjaman Mulai 0.5%/bulan — Daftar Sekarang!</span>
-                <span class="ticker-item">💰 SHU Tahun 2025 Sudah Dibagikan — Terima Kasih Anggota Setia!</span>
-                <span class="ticker-item">🏆 Terpilih Sebagai Koperasi Berprestasi Tingkat Provinsi 2025</span>
-                <span class="ticker-item">📱 Fitur Baru: Cek Saldo &amp; Angsuran Online di Member Area</span>
-                <span class="ticker-item">🎉 PROMO: Bunga Pinjaman Mulai 0.5%/bulan — Daftar Sekarang!</span>
-                <span class="ticker-item">💰 SHU Tahun 2025 Sudah Dibagikan — Terima Kasih Anggota Setia!</span>
-                <span class="ticker-item">🏆 Terpilih Sebagai Koperasi Berprestasi Tingkat Provinsi 2025</span>
-                <span class="ticker-item">📱 Fitur Baru: Cek Saldo &amp; Angsuran Online di Member Area</span>
+                <span class="ticker-item">
+                    <svg class="ticker-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"></path></svg>
+                    PROMO: Bunga Pinjaman Mulai 0.5%/bulan — Daftar Sekarang!
+                </span>
+                <span class="ticker-item">
+                    <svg class="ticker-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    SHU Tahun 2025 Sudah Dibagikan — Terima Kasih Anggota Setia!
+                </span>
+                <span class="ticker-item">
+                    <svg class="ticker-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"></path></svg>
+                    Terpilih Sebagai Koperasi Berprestasi Tingkat Provinsi 2025
+                </span>
+                <span class="ticker-item">
+                    <svg class="ticker-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"></path></svg>
+                    Fitur Baru: Cek Saldo &amp; Angsuran Online di Member Area
+                </span>
+                <span class="ticker-item">
+                    <svg class="ticker-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"></path></svg>
+                    PROMO: Bunga Pinjaman Mulai 0.5%/bulan — Daftar Sekarang!
+                </span>
+                <span class="ticker-item">
+                    <svg class="ticker-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    SHU Tahun 2025 Sudah Dibagikan — Terima Kasih Anggota Setia!
+                </span>
+                <span class="ticker-item">
+                    <svg class="ticker-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"></path></svg>
+                    Terpilih Sebagai Koperasi Berprestasi Tingkat Provinsi 2025
+                </span>
+                <span class="ticker-item">
+                    <svg class="ticker-icon" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"></path></svg>
+                    Fitur Baru: Cek Saldo &amp; Angsuran Online di Member Area
+                </span>
             </div>
         </div>
 
@@ -77,7 +101,7 @@
         <header class="landing-hero">
             <!-- Background Image -->
             <div class="hero-bg">
-                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Hero" class="hero-bg-img" />
+                <img src="{{ asset('images/landing/hero-bg.jpg') }}" alt="Hero" class="hero-bg-img" />
                 <div class="hero-overlay-r"></div>
                 <div class="hero-overlay-t"></div>
             </div>
@@ -264,7 +288,7 @@
                     <!-- Image side -->
                     <div class="about-visual">
                         <div class="about-visual-glow"></div>
-                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Tim Koperasi" class="about-photo">
+                        <img src="{{ asset('images/landing/about-team.jpg') }}" alt="Tim Koperasi" class="about-photo">
 
                         <!-- Floating badge -->
                         <div class="about-badge">

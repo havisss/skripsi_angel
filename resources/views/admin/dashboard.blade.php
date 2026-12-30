@@ -98,7 +98,7 @@
                         </div>
                         <div>
                             <p class="quick-action-title">Laporan</p>
-                            <p class="quick-action-sub">Ekspor data CSV</p>
+                            <p class="quick-action-sub">Ekspor laporan PDF</p>
                         </div>
                     </a>
 

@@ -49,7 +49,7 @@
 
         <!-- Export Actions -->
         <div class="card card--padded">
-            <h3 class="card-title card-title--lg mb-4">Ekspor laporan CSV</h3>
+            <h3 class="card-title card-title--lg mb-4">Ekspor laporan PDF</h3>
 
             <div class="export-grid">
                 <div class="export-card export-card--orange">
@@ -61,7 +61,7 @@
                         <p class="export-desc">Data pengajuan pinjaman, tenor, potongan administrasi, asuransi, dan status terkini seluruh pinjaman nasabah.</p>
                         <a href="{{ route('admin.reports.loans') }}" class="btn btn-dark--export">
                             <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                            Unduh CSV
+                            Unduh PDF
                         </a>
                     </div>
                 </div>
@@ -75,7 +75,7 @@
                         <p class="export-desc">Rekapitulasi transaksi simpanan pokok, simpanan wajib, dan simpanan sukarela dari seluruh nasabah koperasi.</p>
                         <a href="{{ route('admin.reports.savings') }}" class="btn btn-dark--export">
                             <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                            Unduh CSV
+                            Unduh PDF
                         </a>
                     </div>
                 </div>
